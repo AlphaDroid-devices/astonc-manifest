@@ -5,13 +5,15 @@
              fetch="https://github.com/alphadroid-devices"
              sync-c="true"
              sync-j="4"
-             revision="refs/heads/alpha-17.0" />-->
+             revision="refs/heads/alpha-17.2" />-->
 
     <!-- ===================== device =====================
          The two OnePlus device trees are private and live on a personal
          remote, not alphadroid-devices. Their alphadroid-devices copies exist
          but trail this work, so do not measure "unpushed" against them.
-         A sync needs GitHub credentials that can read private repos. -->
+         A sync needs GitHub credentials that can read private repos.
+         The GitHub trees here (device and kernel) are unchanged in 17.2 and
+         stay on alpha-17.0 until 17.2 is released there. -->
     <remote name="elpaablo"
             fetch="https://github.com/elpaablo/"
             revision="refs/heads/alpha-17.0" />
@@ -20,40 +22,40 @@
     <project path="device/oneplus/sm8550-common" name="device_oneplus_sm8550-common" remote="elpaablo" revision="alpha-17.0" />
 
     <!-- ===================== platform splits =====================
-         Device work lives on alpha-17.0-aston, on top of the global alpha-17.0,
+         Device work lives on alpha-17.2-aston, on top of the global alpha-17.2,
          and both OnePlus devices build it (astonc adds nothing platform-side).
          frameworks/av carries the OPlus camera work there. -->
 
     <remove-project name="frameworks_av" />
-    <project path="frameworks/av" name="frameworks_av" remote="alpha-gitlab" revision="alpha-17.0-aston" groups="pdk,sysui-studio" />
+    <project path="frameworks/av" name="frameworks_av" remote="alpha-gitlab" revision="alpha-17.2-aston" groups="pdk,sysui-studio" />
 
     <remove-project name="frameworks_native" />
-    <project path="frameworks/native" name="frameworks_native" remote="alpha-gitlab" revision="alpha-17.0-aston" groups="pdk" />
+    <project path="frameworks/native" name="frameworks_native" remote="alpha-gitlab" revision="alpha-17.2-aston" groups="pdk" />
 
     <remove-project name="frameworks_base" />
-    <project path="frameworks/base" name="frameworks_base" remote="alpha-gitlab" revision="alpha-17.0-aston" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+    <project path="frameworks/base" name="frameworks_base" remote="alpha-gitlab" revision="alpha-17.2-aston" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
 
     <!-- vendor/alpha has no device branch: its device-only parts sit on
-         alpha-17.0 behind maintainer flags. vendor/addons is still LOS on A17.
+         alpha-17.2 behind maintainer flags. vendor/addons is still LOS on A17.
          Pin it once it carries device work and its branch is pushed, or repo
          sync fails.
 
     <remove-project name="vendor_addons" />
-    <project path="vendor/addons" name="vendor_addons" remote="alpha-gitlab" revision="alpha-17.0-aston" />
+    <project path="vendor/addons" name="vendor_addons" remote="alpha-gitlab" revision="alpha-17.2-aston" />
     -->
 
     <!-- ===================== hardware =====================
          hardware/oplus and the sm8550 display HAL are per-device branches: astonc
          has the Iris 7P chip, aston does not, and MEMC/Iris work on a shared
          branch corrupted aston's display at unlock (A16, 2026-08-01). aston takes
-         hardware/oplus alpha-17.0 and the LOS display HAL (alpha-17.0-caf-sm8550
+         hardware/oplus alpha-17.2 and the LOS display HAL (alpha-17.2-caf-sm8550
          is LOS as-is). The display HAL removal must be by path: four projects
          share the name hardware_qcom_display. -->
 
-    <project path="hardware/oplus" name="hardware_oplus" remote="alpha-gitlab" revision="alpha-17.0-astonc" />
+    <project path="hardware/oplus" name="hardware_oplus" remote="alpha-gitlab" revision="alpha-17.2-astonc" />
 
     <remove-project name="LineageOS/android_hardware_qcom_display" path="hardware/qcom-caf/sm8550/display" />
-    <project path="hardware/qcom-caf/sm8550/display" name="hardware_qcom_display" remote="alpha-gitlab" revision="alpha-17.0-caf-sm8550-astonc" groups="qcom" />
+    <project path="hardware/qcom-caf/sm8550/display" name="hardware_qcom_display" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom" />
 
 
     <!-- ===================== kernel ===================== -->
@@ -66,15 +68,15 @@
          re-imported from CPH2585_16.0.5.1002(EX01). astonc keeps a custom LFS
          setup (empty .lfsconfig => the repo's own endpoint, radio/* tracked);
          sm8550-common has no LFS content, matching A16. -->
-    <project path="vendor/oneplus/astonc" name="vendor_oneplus_astonc" remote="alpha-gitlab" revision="alpha-17.0" />
-    <project path="vendor/oneplus/sm8550-common" name="vendor_oneplus_sm8550-common" remote="alpha-gitlab" revision="alpha-17.0" />
+    <project path="vendor/oneplus/astonc" name="vendor_oneplus_astonc" remote="alpha-gitlab" revision="alpha-17.2" />
+    <project path="vendor/oneplus/sm8550-common" name="vendor_oneplus_sm8550-common" remote="alpha-gitlab" revision="alpha-17.2" />
 
     <!-- ===================== camera =====================
          The OPlus camera and gallery port. astonc device.mk inherits
          camera-vendor.mk outright, so the tree must be here. Its A17 branch
          stays on the private vendor_oplus_camera_17, with the full A16 history
          and every LFS blob, until it goes public on vendor_oplus_camera. -->
-    <project path="vendor/oplus/camera" name="vendor_oplus_camera_17" remote="alpha-gitlab" revision="alpha-17.0" />
+    <project path="vendor/oplus/camera" name="vendor_oplus_camera_17" remote="alpha-gitlab" revision="alpha-17.2" />
 
     <!-- ===================== accessories =====================
          Not ported to A17. fusion is the content-immune ALS ext-port and is the
@@ -82,9 +84,9 @@
          internals. Note astonc device.mk must use inherit-product (not
          -if-exists) for fusion, or a missing tree ships silently.
 
-    <project path="vendor/oneplus/fusion" name="vendor_oneplus_fusion" remote="alpha-gitlab" revision="alpha-17.0" />
-    <project path="vendor/oneplus/dolby" name="vendor_oneplus_dolby" remote="alpha-gitlab" revision="alpha-17.0" />
-    <project path="vendor/oneplus/ir" name="vendor_oneplus_ir" remote="alpha-gitlab" revision="alpha-17.0" />
+    <project path="vendor/oneplus/fusion" name="vendor_oneplus_fusion" remote="alpha-gitlab" revision="alpha-17.2" />
+    <project path="vendor/oneplus/dolby" name="vendor_oneplus_dolby" remote="alpha-gitlab" revision="alpha-17.2" />
+    <project path="vendor/oneplus/ir" name="vendor_oneplus_ir" remote="alpha-gitlab" revision="alpha-17.2" />
     -->
 
 </manifest>

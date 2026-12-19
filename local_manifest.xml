@@ -56,6 +56,10 @@
 
     <remove-project name="LineageOS/android_hardware_qcom_display" path="hardware/qcom-caf/sm8550/display" />
     <project path="hardware/qcom-caf/sm8550/display" name="hardware_qcom_display" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom" />
+    <remove-project name="LineageOS/android_vendor_qcom_opensource_agm" path="hardware/qcom-caf/sm8550/audio/agm" />
+    <project path="hardware/qcom-caf/sm8550/audio/agm" name="vendor_qcom_opensource_agm" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
+    <remove-project name="LineageOS/android_vendor_qcom_opensource_arpal-lx" path="hardware/qcom-caf/sm8550/audio/pal" />
+    <project path="hardware/qcom-caf/sm8550/audio/pal" name="vendor_qcom_opensource_arpal-lx" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
 
 
     <!-- ===================== kernel ===================== -->

@@ -19,7 +19,7 @@
             revision="refs/heads/alpha-17.0" />
 
     <project path="device/oneplus/astonc" name="device_oneplus_astonc" remote="elpaablo" revision="alpha-17.0" />
-    <project path="device/oneplus/sm8550-common" name="device_oneplus_sm8550-common" remote="elpaablo" revision="alpha-17.0" />
+    <project path="device/oneplus/sm8550-common" name="device_oneplus_sm8550-common" remote="elpaablo" revision="alpha-17.2" />
 
     <!-- ===================== platform splits =====================
          Device work lives on alpha-17.2-aston, on top of the global alpha-17.2,

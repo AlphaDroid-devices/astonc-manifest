@@ -18,8 +18,8 @@
             fetch="https://github.com/elpaablo/"
             revision="refs/heads/alpha-17.0" />
 
-    <project path="device/oneplus/astonc" name="device_oneplus_astonc" remote="elpaablo" revision="alpha-17.0" />
-    <project path="device/oneplus/sm8550-common" name="device_oneplus_sm8550-common" remote="elpaablo" revision="alpha-17.2" />
+    <project path="device/oneplus/astonc" name="device_oneplus_astonc" remote="elpaablo" revision="c20d6a6f801494198d6ffd9546dc0519ad3c5150" upstream="refs/heads/alpha-17.0" />
+    <project path="device/oneplus/sm8550-common" name="device_oneplus_sm8550-common" remote="elpaablo" revision="5412e73045ddcef329361162792071ce3031e661" upstream="refs/heads/alpha-17.2" />
 
     <!-- ===================== platform splits =====================
          Device work lives on alpha-17.2-aston, on top of the global alpha-17.2,
@@ -27,13 +27,13 @@
          frameworks/av carries the OPlus camera work there. -->
 
     <remove-project name="frameworks_av" />
-    <project path="frameworks/av" name="frameworks_av" remote="alpha-gitlab" revision="alpha-17.2-aston" groups="pdk,sysui-studio" />
+    <project path="frameworks/av" name="frameworks_av" remote="alpha-gitlab" revision="9d08206f3350dac26734c2cac71837c338d30069" upstream="refs/heads/alpha-17.2-aston" groups="pdk,sysui-studio" />
 
     <remove-project name="frameworks_native" />
-    <project path="frameworks/native" name="frameworks_native" remote="alpha-gitlab" revision="alpha-17.2-aston" groups="pdk" />
+    <project path="frameworks/native" name="frameworks_native" remote="alpha-gitlab" revision="f452c39c70441d754d6585729f6aa2a46e408d50" upstream="refs/heads/alpha-17.2-aston" groups="pdk" />
 
     <remove-project name="frameworks_base" />
-    <project path="frameworks/base" name="frameworks_base" remote="alpha-gitlab" revision="alpha-17.2-aston" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+    <project path="frameworks/base" name="frameworks_base" remote="alpha-gitlab" revision="99ace30711ffd132c3959d44c1dd1d9ce51462b1" upstream="refs/heads/alpha-17.2-aston" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
 
     <!-- vendor/alpha has no device branch: its device-only parts sit on
          alpha-17.2 behind maintainer flags. vendor/addons is still LOS on A17.
@@ -52,37 +52,37 @@
          is LOS as-is). The display HAL removal must be by path: four projects
          share the name hardware_qcom_display. -->
 
-    <project path="hardware/oplus" name="hardware_oplus" remote="alpha-gitlab" revision="alpha-17.2-astonc" />
+    <project path="hardware/oplus" name="hardware_oplus" remote="alpha-gitlab" revision="38f9c52a885fc3dbe9e707de26a632d13303c64c" upstream="refs/heads/alpha-17.2-astonc" />
 
     <remove-project name="LineageOS/android_hardware_qcom_display" path="hardware/qcom-caf/sm8550/display" />
-    <project path="hardware/qcom-caf/sm8550/display" name="hardware_qcom_display" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom" />
+    <project path="hardware/qcom-caf/sm8550/display" name="hardware_qcom_display" remote="alpha-gitlab" revision="91baf76ca4ddad2a7f46116063c9e50eeabd7a6e" upstream="refs/heads/alpha-17.2-caf-sm8550-astonc" groups="qcom" />
     <remove-project name="LineageOS/android_vendor_qcom_opensource_agm" path="hardware/qcom-caf/sm8550/audio/agm" />
-    <project path="hardware/qcom-caf/sm8550/audio/agm" name="vendor_qcom_opensource_agm" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
+    <project path="hardware/qcom-caf/sm8550/audio/agm" name="vendor_qcom_opensource_agm" remote="alpha-gitlab" revision="0f13b51ab90cd15a47ff04f9f64da2b0ed377648" upstream="refs/heads/alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
     <remove-project name="LineageOS/android_vendor_qcom_opensource_arpal-lx" path="hardware/qcom-caf/sm8550/audio/pal" />
-    <project path="hardware/qcom-caf/sm8550/audio/pal" name="vendor_qcom_opensource_arpal-lx" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
+    <project path="hardware/qcom-caf/sm8550/audio/pal" name="vendor_qcom_opensource_arpal-lx" remote="alpha-gitlab" revision="352d7c43aa3a8e808ad13adcc07e83db351254d5" upstream="refs/heads/alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
     <remove-project name="LineageOS/android_hardware_qcom_audio-ar" path="hardware/qcom-caf/sm8550/audio/primary-hal" />
-    <project path="hardware/qcom-caf/sm8550/audio/primary-hal" name="hardware_qcom_audio-ar" remote="alpha-gitlab" revision="alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
+    <project path="hardware/qcom-caf/sm8550/audio/primary-hal" name="hardware_qcom_audio-ar" remote="alpha-gitlab" revision="04bb7fb93610a36f2a143382796349886c54ffaa" upstream="refs/heads/alpha-17.2-caf-sm8550-astonc" groups="qcom,kailua-audio" />
 
 
     <!-- ===================== kernel ===================== -->
-    <project path="kernel/oneplus/sm8550" name="kernel_oneplus_sm8550" remote="alpha-devices" revision="alpha-17.0" />
-    <project path="kernel/oneplus/sm8550-modules" name="kernel_oneplus_sm8550-modules" remote="alpha-devices" revision="alpha-17.0" />
-    <project path="kernel/oneplus/sm8550-devicetrees" name="kernel_oneplus_sm8550-devicetrees" remote="alpha-devices" revision="alpha-17.0" />
+    <project path="kernel/oneplus/sm8550" name="kernel_oneplus_sm8550" remote="alpha-devices" revision="3c9d1f0858c900d00ad28134388a8844a42a64bc" upstream="refs/heads/alpha-17.0" />
+    <project path="kernel/oneplus/sm8550-modules" name="kernel_oneplus_sm8550-modules" remote="alpha-devices" revision="b29cb778a3c5f39146425e302ac2bf885109aed1" upstream="refs/heads/alpha-17.0" />
+    <project path="kernel/oneplus/sm8550-devicetrees" name="kernel_oneplus_sm8550-devicetrees" remote="alpha-devices" revision="f7293898bc7c6e73e5da3965df93fc0a3920815c" upstream="refs/heads/alpha-17.0" />
 
     <!-- ===================== vendor blobs =====================
          Flattened to alpha-17.0 on 2026-09-15: LOS history dropped, blobs
          re-imported from CPH2585_16.0.5.1002(EX01). astonc keeps a custom LFS
          setup (empty .lfsconfig => the repo's own endpoint, radio/* tracked);
          sm8550-common has no LFS content, matching A16. -->
-    <project path="vendor/oneplus/astonc" name="vendor_oneplus_astonc" remote="alpha-gitlab" revision="alpha-17.2" />
-    <project path="vendor/oneplus/sm8550-common" name="vendor_oneplus_sm8550-common" remote="alpha-gitlab" revision="alpha-17.2" />
+    <project path="vendor/oneplus/astonc" name="vendor_oneplus_astonc" remote="alpha-gitlab" revision="925ab7cc256c54c52498ec6dec01fd4074a6198e" upstream="refs/heads/alpha-17.2" />
+    <project path="vendor/oneplus/sm8550-common" name="vendor_oneplus_sm8550-common" remote="alpha-gitlab" revision="5d1bf870bc39ea5d33f2cfddb156c59da03228fe" upstream="refs/heads/alpha-17.2" />
 
     <!-- ===================== camera =====================
          The OPlus camera and gallery port. astonc device.mk inherits
          camera-vendor.mk outright, so the tree must be here. Its A17 branch
          stays on the private vendor_oplus_camera_17, with the full A16 history
          and every LFS blob, until it goes public on vendor_oplus_camera. -->
-    <project path="vendor/oplus/camera" name="vendor_oplus_camera_17" remote="alpha-gitlab" revision="alpha-17.2" />
+    <project path="vendor/oplus/camera" name="vendor_oplus_camera_17" remote="alpha-gitlab" revision="e93cff6a4bfbea7c6f26ba0e38b8028fa4d86edc" upstream="refs/heads/alpha-17.2" />
 
     <!-- ===================== accessories =====================
          Not ported to A17. fusion is the content-immune ALS ext-port and is the
